@@ -2,9 +2,15 @@ package Controladores;
 
 import Clases.Expensas;
 import Clases.Lote;
+import Clases.PersistenciaTXTExpensas;
+import Enumeradores.Mes;
+import Interfaces.PersistenciaLogExpensas;
 
+import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class GestorExpensas {
     private List<Lote> lotes=new ArrayList<>();
@@ -19,8 +25,31 @@ public class GestorExpensas {
         return expensasSistema;
     }
 
-    public void setExpensasSistema(List<Expensas> expensasSistema) {
-        this.expensasSistema = expensasSistema;
+    public void setExpensasSistema(List<Expensas> expensasSistema) {this.expensasSistema = expensasSistema;}
+
+    public double calcularExpensas(double importeTotal){
+        return importeTotal/150; //son 150 lotes
+    }
+
+    public boolean mesCalculado(PersistenciaLogExpensas persistenciaLogExpensas){
+        LocalDate ultimaLinea=persistenciaLogExpensas.obtenerUltimaFechaCalculo();
+        LocalDate hoy=LocalDate.now();
+        return (ultimaLinea!=null && ultimaLinea.getMonth()==hoy.getMonth() && ultimaLinea.getYear()==hoy.getYear());
+    }
+
+    public void generarExpensa(double importeTotal, PersistenciaLogExpensas persistenciaLogExpensas, PersistenciaTXTExpensas persistenciaTXTExpensas){
+        if(mesCalculado(persistenciaLogExpensas)){
+            throw new IllegalArgumentException("ya se calcularon las expensas del mes");
+        }
+        double importe=calcularExpensas(importeTotal);
+        Mes mes = Mes.valueOf(LocalDate.now().getMonth().getDisplayName(TextStyle.FULL, Locale.of("es", "ES")).toUpperCase()); //el valor me lo daba en ingles y se me complico como poder guardarlo correctamente, encontre esta funcion que cambia a español para facilitarme el trabajo
+        for (Lote lote : lotes) {
+            Expensas nueva = new Expensas(mes, importe, lote);
+            lote.agregarExpensasPendientes(nueva);
+            expensasSistema.add(nueva);
+        }
+        persistenciaTXTExpensas.guardarTodasLasExpensas(expensasSistema);
+        persistenciaLogExpensas.guardarFechaCalculo(LocalDate.now());
     }
 
     public Expensas obtenerDeudaMasAntigua(Lote lote){
