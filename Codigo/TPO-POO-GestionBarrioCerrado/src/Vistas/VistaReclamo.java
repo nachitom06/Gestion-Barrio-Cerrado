@@ -59,6 +59,7 @@ public class VistaReclamo extends JFrame{
     private JTextField txt_numLote;
     private JTextArea textArea2;
     private JButton reservarButton;
+    private JButton reglamentoButton;
 
     public void registrarReclamos(Lote lote, Administrador administrador, GestorReclamos gestor){
         TipoReclamo tipoReclamo1=null;
@@ -214,6 +215,12 @@ public class VistaReclamo extends JFrame{
                     JOptionPane.showMessageDialog(panelPrincipal, "Numero lote vacio");
                 }
 
+            }
+        });
+        reglamentoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                textArea1.append(GestorReglamento.leerReglamento());
             }
         });
     }
