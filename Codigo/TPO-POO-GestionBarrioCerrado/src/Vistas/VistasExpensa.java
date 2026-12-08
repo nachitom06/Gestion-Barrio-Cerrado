@@ -1,10 +1,12 @@
 package Vistas;
 
 import Clases.*;
+import Controladores.GestorAvisos;
 import Controladores.GestorExpensas;
 import Enumeradores.EstadoExpensas;
 import Enumeradores.Mes;
 import Enumeradores.MetodoPago;
+import Interfaces.PersistenciaLogExpensas;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,6 +17,9 @@ import java.util.List;
 
 public class VistasExpensa extends JFrame{
     private GestorExpensas gestorExpensas;
+    private GestorAvisos gestorAvisos;
+    private PersistenciaTXTLogs persistenciaTXTLogs;
+    private PersistenciaTXTExpensas persistenciaTXTExpensas;
     private Lote lote;
     private Expensas expensas;
     private JPanel panelPrincipal;
@@ -27,13 +32,33 @@ public class VistasExpensa extends JFrame{
     private JButton btnPagoCuotas;
     private JTextField txtImporte;
     private JComboBox<MetodoPago> cmbMetodoPago;
+    private JButton btn_publicarAvisoButton;
+    private JButton btn_buscarDeuda;
+    private JButton btn_calcularExpensasButton;
+    private JPanel CalcularInteres;
+    private JButton btn3_buscarDeudaButton;
+    private JButton btn3_publicarAvisoButton;
+    private JButton btn3_calcularExpensasButton;
+    private JButton btn3_calcularExpensasDelMesButton;
+    private JTextField txt_titulo;
+    private JTextField txt_texto;
+    private JButton publicarMensajeButton;
+    private JButton bt2_buscarDeudaButton;
+    private JButton bt2_publicarAvisoButton;
+    private JButton btn2_calcularExpensas;
+    private JPanel PublicarAvisos;
+    private JTextField txt_doubleImportTotal;
+
     public void inicializar(){
         setLocationRelativeTo(null);
     }
     public static void main(String[] args) {
         GestorExpensas gestorExpensas1=new GestorExpensas();
+        PersistenciaTXTAvisos persistenciaTXTAvisos=new PersistenciaTXTAvisos();
+        GestorAvisos gestorAvisos1=new GestorAvisos(persistenciaTXTAvisos);
         PersistenciaTXTLote persistenciaTXTLote=new PersistenciaTXTLote();
         PersistenciaTXTExpensas persistenciaTXTExpensas=new PersistenciaTXTExpensas();
+        PersistenciaTXTLogs persistenciaTXTLogs1=new PersistenciaTXTLogs();
 
         List<Lote> lotesGuardados=persistenciaTXTLote.cargarLotes();
         for(Lote lote1:lotesGuardados){
@@ -53,13 +78,16 @@ public class VistasExpensa extends JFrame{
         }
 
         SwingUtilities.invokeLater(() -> {
-            VistasExpensa ventana = new VistasExpensa(gestorExpensas1);
+            VistasExpensa ventana = new VistasExpensa(gestorExpensas1,gestorAvisos1,persistenciaTXTLogs1,persistenciaTXTExpensas);
             ventana.setVisible(true);
         });
     }
 
-    public VistasExpensa(GestorExpensas gestorExpensas) {
+    public VistasExpensa(GestorExpensas gestorExpensas,GestorAvisos gestorAvisos,PersistenciaTXTLogs persistenciaTXTLogs,PersistenciaTXTExpensas persistenciaTXTExpensas) {
         this.gestorExpensas=gestorExpensas;
+        this.gestorAvisos=gestorAvisos;
+        this.persistenciaTXTLogs=persistenciaTXTLogs;
+        this.persistenciaTXTExpensas=persistenciaTXTExpensas;
         setContentPane(panelPrincipal);
         setTitle("Formulario de gestión de acceso");
         setSize(600,400);
@@ -168,5 +196,99 @@ public class VistasExpensa extends JFrame{
             }
         });
 
+        btn_buscarDeuda.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"BuscarDeuda");
+            }
+        });
+        btn_publicarAvisoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"PublicarAvisosPanel");
+            }
+        });
+        btn_calcularExpensasButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"CalularInteres");
+            }
+        });
+
+        btn3_buscarDeudaButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"BuscarDeuda");
+            }
+        });
+        btn3_publicarAvisoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"PublicarAvisosPanel");
+            }
+        });
+        btn3_calcularExpensasButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"CalularInteres");
+            }
+        });
+        bt2_buscarDeudaButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"BuscarDeuda");
+            }
+        });
+        bt2_publicarAvisoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"PublicarAvisosPanel");
+            }
+        });
+        btn2_calcularExpensas.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ((CardLayout) panelPrincipal.getLayout()).show(panelPrincipal,"CalularInteres");
+            }
+        });
+        publicarMensajeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try{
+                    String titulo=txt_titulo.getText();
+                    String texto=txt_texto.getText();
+                    if(titulo==null || texto==null || titulo.isEmpty() || texto.isEmpty()){
+                        throw new IllegalArgumentException("error, campo vacio o nulo");
+                    }
+                    gestorAvisos.publicarAviso(titulo,texto);
+                } catch (IllegalArgumentException r){
+                    JOptionPane.showMessageDialog(panelPrincipal,"error en el tipo de dato puesto");
+                }
+            }
+        });
+        btn3_calcularExpensasDelMesButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try{
+                    double importeTotal=Double.parseDouble(txt_doubleImportTotal.getText());
+                    gestorExpensas.calcularExpensas(importeTotal);
+                } catch (IllegalArgumentException z){
+                    JOptionPane.showMessageDialog(panelPrincipal,"error en el tipo de dato puesto");
+                }
+
+            }
+        });
+        btn3_calcularExpensasDelMesButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    double total = Double.parseDouble(txt_doubleImportTotal.getText().trim());
+                    gestorExpensas.generarExpensa(total,persistenciaTXTLogs,persistenciaTXTExpensas);
+                    JOptionPane.showMessageDialog(panelPrincipal, "expensas generadas para todos los lotes");
+                } catch (IllegalArgumentException ex) {
+                    JOptionPane.showMessageDialog(panelPrincipal, "el presupuesto debe ser un número");
+                }
+            }
+        });
     }
 }
