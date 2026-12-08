@@ -34,7 +34,7 @@ public class PersistenciaTXTAvisos implements PersistenciaAvisos {
                 String titulo="";
                 String textoDescripcion="";
                 for (String parte : partes) {
-                    String[] claveValor = parte.split(":");
+                    String[] claveValor = parte.split(":",2);
                     if (claveValor.length == 2) {
                         switch (claveValor[0]) {
                             case "fecha":
