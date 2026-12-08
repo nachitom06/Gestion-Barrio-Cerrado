@@ -65,10 +65,12 @@ public class PersistenciaTXTExpensas implements PersistenciaExpensas {
                     Lote loteEcontrado=gestorExpensas.buscarLoteEnElSistema(numLote);
                     if(loteEcontrado!=null){
                         Expensas expensas=new Expensas(mes,importe,fechaVencimiento,loteEcontrado);
-                        loteEcontrado.getExpensasPendientes().offer(expensas);
                         expensas.setImportePendiente(importePendiente);
                         expensas.setEstadoExpensas(estadoExpensas);
                         listaExpensas.add(expensas);
+                        if(estadoExpensas!=EstadoExpensas.PAGO){
+                            loteEcontrado.getExpensasPendientes().offer(expensas);
+                        }
                     }
                 }
             } catch (IOException e) {

@@ -50,19 +50,15 @@ public class Expensas {
     }
 
     public double getImportePendiente() {
-        return importe;
+        return importePendiente;
     }
 
     public double getImporte() {
         return importe;
     }
 
-    public double calcularExpensas(double importeTotal){
-        return importeTotal/150; //son 150 lotes
-    }
-
-    public void setImportePendiente(double importe) {
-        this.importe = importe;
+    public void setImportePendiente(double importePendiente) {
+        this.importePendiente = importePendiente;
     }
 
 
