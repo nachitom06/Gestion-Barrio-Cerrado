@@ -1,0 +1,2 @@
+autor:Administrador general|fecha:2026-11-21|titulo:Partido futbol 11|textoDescripcion:se producira un partido de 19:30 a 21:30, entrada libre
+autor:Administrador general|fecha:2026-11-21|titulo:Partido rugby|textoDescripcion:se producira un partido mañana, entrada libre

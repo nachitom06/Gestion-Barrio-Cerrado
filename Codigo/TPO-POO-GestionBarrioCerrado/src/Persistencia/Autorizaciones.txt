@@ -1,1 +1,3 @@
 nombre:monzon|documento:47565228|lote:1|fecha:2026-11-04|franjaHoraria:0900 a 2100|utilizada:false
+nombre:monzon|documento:47565229|lote:1|fecha:2026-11-07|franjaHoraria:0900 a 2100|utilizada:false
+nombre:juan|documento:47565230|lote:1|fecha:2026-11-18|franjaHoraria:0800 a 2000|utilizada:false

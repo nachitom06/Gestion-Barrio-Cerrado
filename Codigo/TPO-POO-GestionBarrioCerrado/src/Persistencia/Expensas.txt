@@ -1,1 +1,3 @@
 mes:ENERO|importe:15000.0|importePendiente:15000.0|estado:PENDIENTE|numLote:1|fechaVencimiento:2026-05-11
+mes:FEBRERO|importe:15000.0|importePendiente:15000.0|estado:PENDIENTE|numLote:1|fechaVencimiento:2026-06-11
+mes:NOVIEMBRE|importe:6666.666666666667|importePendiente:6666.666666666667|estado:PENDIENTE|numLote:1|fechaVencimiento:2026-12-11
